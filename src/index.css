@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #F4EBE0;
+  --bg-surface: #FAF6F0;
+  --bg-elevated: #FFFDF9;
+  --bg-subtle: #EDE3D5;
+  --text-primary: #1D1B18;
+  --text-secondary: #5C554C;
+  --text-muted: #82796D;
+  --border-hairline: #DCD1C3;
+  --border-ink: #1D1B18;
+  --accent-sage: #C8E6B0;
+  --accent-sage-hover: #B8DC9C;
+  --accent-sage-text: #15431C;
+  --accent-blue: #C9E4FA;
+  --accent-amber: #F7D89C;
+  --accent-violet: #DED2F6;
+  --accent-coral: #F7CFD0;
+  --iso-grid-line: rgba(130, 118, 102, 0.14);
+  --svg-card-bg: #FFFDF9;
+  --svg-text: #1D1B18;
+  --svg-subtext: #5C554C;
+  --svg-ink: #1D1B18;
+}
+
+.dark {
+  --bg-canvas: #141311;
+  --bg-surface: #1C1B18;
+  --bg-elevated: #24221E;
+  --bg-subtle: #2C2924;
+  --text-primary: #F2ECE4;
+  --text-secondary: #C5BCB0;
+  --text-muted: #968D81;
+  --border-hairline: #35322C;
+  --border-ink: #E2D9CC;
+  --accent-sage: #24462A;
+  --accent-sage-hover: #2E5935;
+  --accent-sage-text: #C8F0CA;
+  --accent-blue: #1D3B54;
+  --accent-amber: #4A3918;
+  --accent-violet: #35294F;
+  --accent-coral: #4D2427;
+  --iso-grid-line: rgba(226, 217, 204, 0.08);
+  --svg-card-bg: #262420;
+  --svg-text: #F2ECE4;
+  --svg-subtext: #BDB4A8;
+  --svg-ink: #CFC5B7;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Tactile ink button lift matching architectural notebook aesthetic */
+.tactile-btn {
+  border: 1.5px solid var(--border-ink);
+  box-shadow: 0 2px 0 var(--border-ink);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--border-ink);
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--border-ink);
+}
+
+.tactile-btn:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@layer components {
+  /* Soft recessed architectural card */
+  .notebook-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+  }
+}
+
+/* Isometric diamond drafting grid for the visual stage */
+.iso-stage-bg {
+  background-color: var(--bg-surface);
+  background-image:
+    linear-gradient(30deg, var(--iso-grid-line) 1px, transparent 1px),
+    linear-gradient(150deg, var(--iso-grid-line) 1px, transparent 1px);
+  background-size: 36px 21px;
+}
+
+/* Smooth dash animation for active isometric routes */
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.4s linear infinite;
+}
+
+.animation-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dash-flow {
+    animation: none;
+  }
+}
+
+/* Subtle custom scrollbars for panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
